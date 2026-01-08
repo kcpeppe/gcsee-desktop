@@ -17,7 +17,7 @@ import java.util.concurrent.Executors;
 
 public class GCSee extends JFrame {
     public static void main( String[] args ) {
-        GCSee window = new GCSee();
+        SwingUtilities.invokeLater(() -> new GCSee());
     }
 
     private static void setNimbusLookAndFeel() {
