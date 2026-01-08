@@ -72,6 +72,7 @@ public class GCSee extends JFrame {
                 } catch (IOException e) {
                     e.printStackTrace();
                 } catch (Throwable t) {}
+                pane.removeAll();
                 buildSummaryTable(jvm);
                 buildHeapAfterGC(jvm);
                 buildPauseTime(jvm);
