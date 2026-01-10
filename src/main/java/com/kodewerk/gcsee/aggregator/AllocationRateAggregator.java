@@ -1,5 +1,6 @@
-package com.kodewerk.gcsee;
+package com.kodewerk.gcsee.aggregator;
 
+import com.kodewerk.gcsee.util.Units;
 import com.microsoft.gctoolkit.aggregator.Aggregates;
 import com.microsoft.gctoolkit.aggregator.Aggregator;
 import com.microsoft.gctoolkit.aggregator.EventSource;

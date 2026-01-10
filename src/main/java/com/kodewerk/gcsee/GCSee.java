@@ -1,9 +1,16 @@
 package com.kodewerk.gcsee;
 
+import com.kodewerk.gcsee.aggregator.AllocationRateAggregation;
+import com.kodewerk.gcsee.aggregator.HeapOccupancyAggregation;
+import com.kodewerk.gcsee.aggregator.TableDataAggregation;
+import com.kodewerk.gcsee.aggregator.PauseTimeAggregation;
+import com.kodewerk.gcsee.util.Units;
 import com.microsoft.gctoolkit.GCToolKit;
 import com.microsoft.gctoolkit.io.GCLogFile;
 import com.microsoft.gctoolkit.io.SingleGCLogFile;
 import com.microsoft.gctoolkit.jvm.JavaVirtualMachine;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import org.jfree.chart.ChartFactory;
 import org.jfree.chart.ChartPanel;
 import org.jfree.chart.JFreeChart;
@@ -14,9 +21,12 @@ import java.io.File;
 import java.io.IOException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class GCSee extends JFrame {
-    public static void main( String[] args ) {
+
+    public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> new GCSee());
     }
 
@@ -29,8 +39,8 @@ public class GCSee extends JFrame {
                     break;
                 }
             }
-        } catch (ClassNotFoundException | InstantiationException | IllegalAccessException | UnsupportedLookAndFeelException  e) {
-            e.printStackTrace();
+        } catch (ClassNotFoundException | InstantiationException | IllegalAccessException | UnsupportedLookAndFeelException e) {
+            Logger.getLogger(GCSee.class.getName()).log(Level.SEVERE, null, e);
         }
     }
 
@@ -46,7 +56,13 @@ public class GCSee extends JFrame {
         super.setSize(800, 600);
         super.setContentPane(pane);
         super.setLocationRelativeTo(null);
-        super.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        super.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                ((GCSeeMenuBar)menuBar).shutdown();
+            }
+        });
         super.setVisible(true);
     }
 
@@ -70,16 +86,21 @@ public class GCSee extends JFrame {
                 try {
                     jvm = toolKit.analyze(logFile);
                 } catch (IOException e) {
-                    e.printStackTrace();
-                } catch (Throwable t) {}
+                    Logger.getLogger(GCSee.class.getName()).log(Level.WARNING, null, e);
+                } catch (Throwable t) {
+                }
                 pane.removeAll();
                 buildSummaryTable(jvm);
                 buildHeapAfterGC(jvm);
                 buildPauseTime(jvm);
                 buildAllocationRate(jvm);
             });
-        } catch(Throwable t) {
-            JOptionPane.showMessageDialog(this,"Error processing log", selectedFile.toPath().toString(), JOptionPane.ERROR_MESSAGE);
+        } catch (Throwable t) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Error processing log",
+                    selectedFile.toPath().toString(),
+                    JOptionPane.ERROR_MESSAGE);
         }
     }
 

@@ -1,4 +1,4 @@
-package com.kodewerk.gcsee;
+package com.kodewerk.gcsee.aggregator;
 
 import com.microsoft.gctoolkit.aggregator.Aggregation;
 import com.microsoft.gctoolkit.aggregator.Collates;
@@ -7,11 +7,12 @@ import org.jfree.data.xy.XYSeries;
 import org.jfree.data.xy.XYSeriesCollection;
 
 import java.util.HashMap;
+import java.util.Map;
 
 @Collates(PauseTimeAggregator.class)
 public class PauseTimeAggregation extends Aggregation {
 
-    private HashMap<GarbageCollectionTypes,XYSeries> pauseTimes = new HashMap<>();
+    private Map<GarbageCollectionTypes,XYSeries> pauseTimes = new HashMap<>();
 
     public void recordPauseTime(GarbageCollectionTypes gcType, double timeStamp, double heapOccupancyAfterCollection) {
         XYSeries series = pauseTimes.get(gcType);

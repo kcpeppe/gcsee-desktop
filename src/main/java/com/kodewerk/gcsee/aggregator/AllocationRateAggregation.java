@@ -1,5 +1,6 @@
-package com.kodewerk.gcsee;
+package com.kodewerk.gcsee.aggregator;
 
+import com.kodewerk.gcsee.util.Units;
 import com.microsoft.gctoolkit.aggregator.Aggregation;
 import com.microsoft.gctoolkit.aggregator.Collates;
 import org.jfree.data.xy.XYDataItem;

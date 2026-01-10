@@ -1,4 +1,4 @@
-package com.kodewerk.gcsee;
+package com.kodewerk.gcsee.util;
 
 import java.util.*;
 
@@ -20,29 +20,20 @@ import java.util.*;
 public final class RecentFileList {
 
     private static final int MAX_SIZE = 5;
-    private final Map<String, String> fileMap;
+    private final Deque<String> files = new ArrayDeque<>();
     public static final RecentFileList INSTANCE = new RecentFileList();
 
-    public RecentFileList() {
-        this(MAX_SIZE);
+    public synchronized void addFile(String path) {
+        files.remove(path);   // avoid duplicates
+        files.addFirst(path); // newest first
+
+        if (files.size() > MAX_SIZE) {
+            files.removeLast();
+        }
     }
 
-    public RecentFileList(int maxSize) {
-        this.fileMap = new LinkedHashMap<>(maxSize, 0.75f, true) {
-            @Override
-            protected boolean removeEldestEntry(Map.Entry<String, String> eldest) {
-                return size() > maxSize;
-            }
-        };
-    }
-
-    public void addFile(String filePath) {
-        fileMap.put(filePath, filePath);
-    }
-
-    public List<String> get() {
-        List<String> recentFiles = new ArrayList<>(fileMap.keySet());
-        Collections.reverse(recentFiles);
-        return Collections.unmodifiableList(recentFiles);
+    public synchronized List<String> get() {
+        return List.copyOf(files);
     }
 }
+

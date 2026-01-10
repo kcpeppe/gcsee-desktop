@@ -1,4 +1,4 @@
-package com.kodewerk.gcsee;
+package com.kodewerk.gcsee.aggregator;
 
 import com.microsoft.gctoolkit.aggregator.Aggregates;
 import com.microsoft.gctoolkit.aggregator.Aggregator;
