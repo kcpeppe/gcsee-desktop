@@ -1,4 +1,4 @@
-package com.kodewerk.gcsee;
+package com.kodewerk.gcsee.util;
 
 public enum Units {
     KB("KB"),

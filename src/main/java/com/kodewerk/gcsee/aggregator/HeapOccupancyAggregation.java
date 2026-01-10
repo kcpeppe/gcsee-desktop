@@ -1,5 +1,6 @@
-package com.kodewerk.gcsee;
+package com.kodewerk.gcsee.aggregator;
 
+import com.kodewerk.gcsee.util.Units;
 import com.microsoft.gctoolkit.aggregator.Aggregation;
 import com.microsoft.gctoolkit.aggregator.Collates;
 import com.microsoft.gctoolkit.event.GarbageCollectionTypes;
@@ -8,12 +9,13 @@ import org.jfree.data.xy.XYSeriesCollection;
 import org.jfree.data.xy.XYSeries;
 
 import java.util.HashMap;
+import java.util.Map;
 
 @Collates(HeapOccupancyAggregator.class)
 public class HeapOccupancyAggregation extends Aggregation {
 
-    private HashMap<GarbageCollectionTypes,XYSeries> heapOccupancyAfterGC = new HashMap<>();
-    private XYSeries heapSize;
+    private final Map<GarbageCollectionTypes,XYSeries> heapOccupancyAfterGC = new HashMap<>();
+    private final XYSeries heapSize;
     private Units scale = Units.KB;
 
     {

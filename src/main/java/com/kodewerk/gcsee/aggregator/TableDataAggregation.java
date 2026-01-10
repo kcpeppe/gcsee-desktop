@@ -1,4 +1,4 @@
-package com.kodewerk.gcsee;
+package com.kodewerk.gcsee.aggregator;
 
 import com.microsoft.gctoolkit.aggregator.Aggregation;
 import com.microsoft.gctoolkit.aggregator.Collates;
@@ -6,6 +6,7 @@ import com.microsoft.gctoolkit.event.GarbageCollectionTypes;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @Collates(TableDataAggregator.class)
@@ -21,9 +22,9 @@ public class TableDataAggregation extends Aggregation {
     int totalNumberOfConcurrentEvents = 0;
     // GC cycle interval for
     // GC type - count - total duration
-    HashMap<GarbageCollectionTypes,Integer> gcCounts = new HashMap<>();
-    HashMap<GarbageCollectionTypes,Double> gcPauseDurations = new HashMap<>();
-    HashMap<GarbageCollectionTypes,Double> gcConcurrentDurations = new HashMap<>();
+    Map<GarbageCollectionTypes,Integer> gcCounts = new HashMap<>();
+    Map<GarbageCollectionTypes,Double> gcPauseDurations = new HashMap<>();
+    Map<GarbageCollectionTypes,Double> gcConcurrentDurations = new HashMap<>();
 
     public void recordPause(double timeOfGCCycle, GarbageCollectionTypes gcType, double duration) {
         logDuration = timeOfGCCycle + (duration / 1000.0d);
@@ -69,15 +70,15 @@ public class TableDataAggregation extends Aggregation {
         return totalNumberOfConcurrentEvents;
     }
 
-    public HashMap<GarbageCollectionTypes,Integer> gcCounts() {
+    public Map<GarbageCollectionTypes,Integer> gcCounts() {
         return gcCounts;
     }
 
-    public HashMap<GarbageCollectionTypes,Double> gcPauseDurations() {
+    public Map<GarbageCollectionTypes,Double> gcPauseDurations() {
         return gcPauseDurations;
     }
 
-    public  HashMap<GarbageCollectionTypes,Double> gcConcurrentDurations() {
+    public Map<GarbageCollectionTypes,Double> gcConcurrentDurations() {
         return gcConcurrentDurations;
     }
 

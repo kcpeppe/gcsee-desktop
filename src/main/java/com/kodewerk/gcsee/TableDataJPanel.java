@@ -1,5 +1,6 @@
 package com.kodewerk.gcsee;
 
+import com.kodewerk.gcsee.aggregator.TableDataAggregation;
 import javax.swing.*;
 import java.awt.*;
 
@@ -12,6 +13,7 @@ public class TableDataJPanel extends JPanel {
         String[] header = {"",""};
         String[][] body = aggregation.summary();
         JTable table = new JTable(body,header) {
+            @Override
             public boolean isCellEditable(int row, int column) {
                 return false;
             };
@@ -25,6 +27,7 @@ public class TableDataJPanel extends JPanel {
         body = aggregation.events();
 
         table = new JTable(body,header) {
+            @Override
             public boolean isCellEditable(int row, int column) {
                 return false;
             };
